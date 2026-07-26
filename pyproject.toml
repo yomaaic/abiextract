@@ -1,0 +1,6 @@
+[project]
+name = "abiextract"
+version = "0.1.0"
+description = "Extract function selectors and event topics from contract ABI JSON"
+requires-python = ">=3.9"
+authors = [{ name = "Maya Bryant" }]
