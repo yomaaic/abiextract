@@ -1,6 +1,7 @@
 import unittest
 
 from abiextract.abi import AbiError, canonical_type, extract, signature
+from abiextract.cli import format_report
 
 TOKEN_ABI = [
     {
@@ -77,3 +78,15 @@ class ExtractTest(unittest.TestCase):
     def test_unknown_entry_type(self):
         with self.assertRaises(AbiError):
             extract([{"type": "banana"}])
+
+
+class ReportTest(unittest.TestCase):
+    def test_sorted_output_is_ordered(self):
+        report = extract(TOKEN_ABI)
+        lines = format_report(report, False, False, True).splitlines()
+        self.assertEqual(lines, sorted(lines))
+
+    def test_default_order_follows_file(self):
+        report = extract(TOKEN_ABI)
+        lines = format_report(report, True, False).splitlines()
+        self.assertTrue(lines[0].endswith("transfer(address,uint256)"))
